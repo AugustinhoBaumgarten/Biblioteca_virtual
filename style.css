@@ -171,9 +171,20 @@ h2{
     border-radius: 10px;
     cursor: pointer;
     padding: 5px;
-    display: display;
+    display: flex;
     margin: 0 auto;
     margin-bottom: 10px;
+}
+#homePAGE > a{
+    text-decoration: none;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bolder;
+    color: black;
+
+}
+#homePAGE>a:hover{
+    background-color: black;
+    color: antiquewhite;
 }
 
 
