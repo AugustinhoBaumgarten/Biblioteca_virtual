@@ -17,6 +17,7 @@ let inputEntrarSenha = document.getElementById("inputEntrarSenha")
 let feedback = document.getElementById("feedback");
 
 cadastrarBotao.addEventListener("click", function(){
+    feedback.innerText = "";
     if(formularioEntrar.style.display === "flex"){
         formularioEntrar.style.display = "none";
         botaoLogar.style.display = "none";
@@ -33,6 +34,7 @@ cadastrarBotao.addEventListener("click", function(){
 });
 
 entrarBotao.addEventListener("click", function(){
+    feedback.innerText = "";
     if(formulario.style.display === "flex"){
         formulario.style.display = "none";
         botaoEnviar.style.display = "none";
@@ -46,15 +48,24 @@ entrarBotao.addEventListener("click", function(){
     }
 });
 
-/*CORRIGIR COR PARAGRAFO FEEDBACK DO CADASTRAR E COLOCAR FEEDBACK NO ENTRAR */
+
 
 botaoEnviar.addEventListener("click", function(){
     if(nomeInput.value === "" || telefoneInput.value === "" || emailInput.value === "" || senhaInput.value === ""){
         feedback.style.color = "red";
         feedback.innerText = "**PREENCHA TODOS CAMPOS**";
     }else{
-        feedback.value = ""
-        feedback.style.color= "color: rgb(2, 100, 6)";
+        feedback.style.color= "rgb(2, 100, 6)";
         feedback.innerText = "Formulário enviado com sucesso!";
+    }
+})
+
+botaoLogar.addEventListener("click", function(){
+    if(inputEntrarEmail.value === "" || inputEntrarSenha.value === ""){
+        feedback.style.color = "red";
+        feedback.innerText = "**PREENCHA TODOS CAMPOS**"; 
+    }else{
+        feedback.style.color= "rgb(2, 100, 6)";
+        feedback.innerText = "Carregando . . .";
     }
 })
