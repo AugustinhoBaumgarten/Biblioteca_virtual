@@ -45,6 +45,7 @@ entrarBotao.addEventListener("click", function(){
     }else{
         formularioEntrar.style.display = "none";
         botaoLogar.style.display = "none";
+
     }
 });
 
@@ -67,5 +68,10 @@ botaoLogar.addEventListener("click", function(){
     }else{
         feedback.style.color= "rgb(2, 100, 6)";
         feedback.innerText = "Carregando . . .";
+
+        setTimeout(function(){
+        window.location.href = "página2.html"
+        }, 1000);
+
     }
 })
