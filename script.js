@@ -16,13 +16,14 @@ let inputEntrarSenha = document.getElementById("inputEntrarSenha")
 
 let feedback = document.getElementById("feedback");
 
+
 cadastrarBotao.addEventListener("click", function(){
     feedback.innerText = "";
     if(formularioEntrar.style.display === "flex"){
         formularioEntrar.style.display = "none";
         botaoLogar.style.display = "none";
     }/*confere se o formulario de entrar ta aberto e fecha*/
-    if(formulario.style.display === "none"){
+    if(formulario.style.display !== "flex"){
         formulario.style.display = "flex";
         botaoEnviar.style.display = "flex";
     }else{
@@ -39,7 +40,7 @@ entrarBotao.addEventListener("click", function(){
         formulario.style.display = "none";
         botaoEnviar.style.display = "none";
     }
-    if(formularioEntrar.style.display === "none"){
+    if(formularioEntrar.style.display !== "flex"){
         formularioEntrar.style.display = "flex";
         botaoLogar.style.display = "flex";
     }else{
@@ -70,8 +71,9 @@ botaoLogar.addEventListener("click", function(){
         feedback.innerText = "Carregando . . .";
 
         setTimeout(function(){
-        window.location.href = "página2.html"
+        window.location.href = "pagina2.html"
         }, 1000);
 
     }
-})
+});
+
