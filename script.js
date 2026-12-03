@@ -111,6 +111,7 @@ botaoLogar.addEventListener("click", function(){
         feedback.style.color= "rgb(2, 100, 6)";
         feedback.innerText = "Carregando . . .";
 
+        
         setTimeout(function(){
         window.location.href = "pagina2.html"
         }, 1000);
