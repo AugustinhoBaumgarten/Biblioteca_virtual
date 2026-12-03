@@ -57,16 +57,57 @@ botaoEnviar.addEventListener("click", function(){
         feedback.style.color = "red";
         feedback.innerText = "**PREENCHA TODOS CAMPOS**";
     }else{
-        feedback.style.color= "rgb(2, 100, 6)";
-        feedback.innerText = "Formulário enviado com sucesso!";
-    }
-})
+        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
 
+        let emailDigitado = emailInput.value.trim();
+        let emailExiste = usuarios.some(function(usuario) {
+            return usuario.email === emailDigitado;
+    
+        });
+        if (emailExiste){
+            feedback.style.color = "red";
+            feedback.innerText = "Este e-mail já está cadastrado!";
+            return;
+        }
+        let novoUsuario = {
+            nome: nomeInput.value.trim(),
+            telefone: telefoneInput.value.trim(),
+            email: emailDigitado,
+            senha: senhaInput.value
+        };
+
+        usuarios.push(novoUsuario);
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+        nomeInput.value = "";
+        telefoneInput.value = "";
+        emailInput.value = "";
+        senhaInput.value = "";
+
+        feedback.style.color = "rgb(2, 100, 6)";
+        feedback.innerText = "Cadastro realizado com sucesso!";
+
+        }
+    
+  });
 botaoLogar.addEventListener("click", function(){
     if(inputEntrarEmail.value === "" || inputEntrarSenha.value === ""){
         feedback.style.color = "red";
         feedback.innerText = "**PREENCHA TODOS CAMPOS**"; 
     }else{
+        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+        let usuarioEncontrado = usuarios.find(function(usuario){
+            return usuario.email === inputEntrarEmail.value.trim() && usuario.senha === inputEntrarSenha.value;
+        });
+
+        if (!usuarioEncontrado){
+            feedback.style.color = "red";
+            feedback.innerText = "E-mail ou senha inválidos!";                
+            inputEntrarEmail.value = "";
+            inputEntrarSenha.value = "";
+            return;
+        }
+ 
         feedback.style.color= "rgb(2, 100, 6)";
         feedback.innerText = "Carregando . . .";
 
