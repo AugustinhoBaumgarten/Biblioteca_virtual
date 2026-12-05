@@ -67,6 +67,7 @@ h2{
     border-radius: 10px;
     cursor: pointer;
     padding: 5px;
+    
 
 }
 
@@ -167,27 +168,29 @@ h2{
     font-size: large;
 }
 
-
-#homePAGE{
-    border-radius: 10px;
-    cursor: pointer;
-    padding: 5px;
+#homeBotao{
     display: flex;
-    margin: 0 auto;
-    margin-bottom: 10px;
+
 }
-#homePAGE > a{
+
+#homePage{
+    margin: 0 auto;
+    box-shadow: 1px 1px 2px 2px rgba(0, 0, 0, 0.856);
+    border-radius: 20px;
+    padding: 5px;
     text-decoration: none;
     font-family: 'Times New Roman', Times, serif;
-    font-weight: bolder;
     color: black;
-
+    font-size: larger;
+    font-weight: bolder;
+    margin-bottom: 20px;
+    
 }
-#homePAGE>a:hover{
-    background-color: black;
+
+#homePage:hover{
+    background-color: rgba(0, 0, 0, 0.87);
     color: antiquewhite;
 }
-
 
 
 footer{
