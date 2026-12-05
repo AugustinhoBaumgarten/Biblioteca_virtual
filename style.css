@@ -60,14 +60,16 @@ h2{
 #areaBotao{
     text-align: center;
     margin-top: 40px;
+    
 
 }
 
 #cadastrarBotao{
-    border-radius: 10px;
+    border-radius: 15px;
     cursor: pointer;
-    padding: 5px;
-    
+    padding: 10px;
+    font-size: larger;
+    font-weight: bolder;
 
 }
 
@@ -79,10 +81,12 @@ h2{
 
 
 #entrarBotao{
-    border-radius: 10px;
+    border-radius: 15px;
     cursor: pointer;
-    padding: 5px;
     margin-left: 100px;
+    padding: 10px;
+    font-size: larger;
+    font-weight: bolder;
 
 }
 
@@ -173,7 +177,9 @@ h2{
 
 }
 
-#homePage{
+
+/*BOTAO HOME PAGE REFERENTE A PAGINA2.HTML*/
+.homePage{
     margin: 0 auto;
     box-shadow: 1px 1px 2px 2px rgba(0, 0, 0, 0.856);
     border-radius: 20px;
@@ -187,7 +193,7 @@ h2{
     
 }
 
-#homePage:hover{
+.homePage:hover{
     background-color: rgba(0, 0, 0, 0.87);
     color: antiquewhite;
 }
@@ -203,8 +209,28 @@ footer{
     
 }
 
+/*ESSA PARTE É REFERENTE A PÁGINA DE LEITURA.HTML*/
+    .container-leitura{
+        max-width: 1000px;
+        width: 100%;
+        margin: 20px auto;
+        padding: 0 16px auto;
+        box-sizing: border-box;
+    }
+
+    #visorPdf{
+        width: 100%;
+        height: 75vh;
+        border: 1px solid rgba(0,0,0,0.5);
+        border-radius: 12px;
+        background-color: rgba(255, 255, 255, 0.911);
+        box-sizing: border-box;
+    }
 
 
+
+
+/*RESPONSIVIDADE PARA TELA DE SMARTPHONE*/
 
 @media (max-width: 600px){
     .capas{
@@ -215,7 +241,12 @@ footer{
     #areaBotao{
         margin-bottom: 20px;
 
-}
+    }
+    .TodosInputForm{
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+        
 
     #entrarBotao{
         margin-left: 20px;

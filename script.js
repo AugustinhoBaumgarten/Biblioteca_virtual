@@ -17,105 +17,186 @@ let inputEntrarSenha = document.getElementById("inputEntrarSenha")
 let feedback = document.getElementById("feedback");
 
 
-cadastrarBotao.addEventListener("click", function(){
-    feedback.innerText = "";
-    if(formularioEntrar.style.display === "flex"){
-        formularioEntrar.style.display = "none";
-        botaoLogar.style.display = "none";
-    }/*confere se o formulario de entrar ta aberto e fecha*/
-    if(formulario.style.display !== "flex"){
-        formulario.style.display = "flex";
-        botaoEnviar.style.display = "flex";
-    }else{
-        formulario.style.display = "none";
-        botaoEnviar.style.display = "none";
+/*PARTE LÓGICA DO PDF PARA LEITURA.HTML INICIO*/
+
+let livrosPdf = {
+    estrelas: {
+        titulo: "Está Chovendo Estrelas",
+        pdf: "content/estrelas.pdf"
+    },
+    gatsby: {
+        titulo: "The Great Gatsby",
+        pdf: "content/gatsby.pdf"
+    },
+    wolf: {
+        titulo: "The Wolf Wilder",
+        pdf: "content/wolf.pdf"
+    },
+    cinzas: {
+        titulo: "Cinzas na Boca",
+        pdf: "content/cinzas.pdf"
+    },
+    floresta: {
+        titulo: "Sussurros na Floresta",
+        pdf: "content/floresta.pdf"
+    },
+    verde: {
+        titulo: "O Livro da Capa Verde",
+        pdf: "content/verde.pdf"
+    },
+    hitoria: {
+        titulo: "História de uma Fita Azul",
+        pdf: "content/138-historia-de-uma-fita-azul (1).pdf"
     }
+};
 
 
-});
-
-entrarBotao.addEventListener("click", function(){
-    feedback.innerText = "";
-    if(formulario.style.display === "flex"){
-        formulario.style.display = "none";
-        botaoEnviar.style.display = "none";
-    }
-    if(formularioEntrar.style.display !== "flex"){
-        formularioEntrar.style.display = "flex";
-        botaoLogar.style.display = "flex";
-    }else{
-        formularioEntrar.style.display = "none";
-        botaoLogar.style.display = "none";
-
-    }
-});
-
-
-
-botaoEnviar.addEventListener("click", function(){
-    if(nomeInput.value === "" || telefoneInput.value === "" || emailInput.value === "" || senhaInput.value === ""){
-        feedback.style.color = "red";
-        feedback.innerText = "**PREENCHA TODOS CAMPOS**";
-    }else{
-        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-
-        let emailDigitado = emailInput.value.trim();
-        let emailExiste = usuarios.some(function(usuario) {
-            return usuario.email === emailDigitado;
-    
+let capasComPdf = document.querySelectorAll(".capas[data-livro]");
+if (capasComPdf.length > 0) {
+    capasComPdf.forEach(function(capa) {
+        capa.addEventListener("click", function() {
+            let chaveLivro = capa.getAttribute("data-livro");
+            localStorage.setItem("livroAtual", chaveLivro);
+            window.location.href = "leitura.html";
         });
-        if (emailExiste){
-            feedback.style.color = "red";
-            feedback.innerText = "Este e-mail já está cadastrado!";
-            return;
-        }
-        let novoUsuario = {
-            nome: nomeInput.value.trim(),
-            telefone: telefoneInput.value.trim(),
-            email: emailDigitado,
-            senha: senhaInput.value
-        };
+    });
+}
 
-        usuarios.push(novoUsuario);
-        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+let visorPdf = document.getElementById("visorPdf");
+if (visorPdf){
+    let chaveSalva = localStorage.getItem("livroAtual");
+    let dadosLivro = livrosPdf[chaveSalva];
+    let tituloEl = document.getElementById("tituloLivroLeitura");
+    let avisoEl = document.getElementById("avisoPdf");
 
-        nomeInput.value = "";
-        telefoneInput.value = "";
-        emailInput.value = "";
-        senhaInput.value = "";
+    if (dadosLivro) {
+        tituloEl.innerText = dadosLivro.titulo;
+        visorPdf.src = dadosLivro.pdf;
+    }else {
+        tituloEl.innerText = "Nenhum livro selecionado";
+        visorPdf.style.display = "none";
+        avisoEl.innerText = "Volte para a coletânea e clique em uma capa para abrir o pdf.";
+    }
+}
 
-        feedback.style.color = "rgb(2, 100, 6)";
-        feedback.innerText = "Cadastro realizado com sucesso!";
 
+/*PARTE LÓGICA DO PDF PARA LEITURA.HTML FIM*/
+
+
+
+if(cadastrarBotao){
+    
+    
+    
+    cadastrarBotao.addEventListener("click", function(){
+        feedback.innerText = "";
+        if(formularioEntrar.style.display === "flex"){
+            formularioEntrar.style.display = "none";
+            botaoLogar.style.display = "none";
+        }/*confere se o formulario de entrar ta aberto e fecha*/
+        if(formulario.style.display !== "flex"){
+            formulario.style.display = "flex";
+            botaoEnviar.style.display = "flex";
+        }else{
+            formulario.style.display = "none";
+            botaoEnviar.style.display = "none";
         }
     
-  });
-botaoLogar.addEventListener("click", function(){
-    if(inputEntrarEmail.value === "" || inputEntrarSenha.value === ""){
-        feedback.style.color = "red";
-        feedback.innerText = "**PREENCHA TODOS CAMPOS**"; 
-    }else{
-        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-        let usuarioEncontrado = usuarios.find(function(usuario){
-            return usuario.email === inputEntrarEmail.value.trim() && usuario.senha === inputEntrarSenha.value;
-        });
+    
+    });
 
-        if (!usuarioEncontrado){
-            feedback.style.color = "red";
-            feedback.innerText = "E-mail ou senha inválidos!";                
-            inputEntrarEmail.value = "";
-            inputEntrarSenha.value = "";
-            return;
+}
+
+if(entrarBotao){
+    
+    entrarBotao.addEventListener("click", function(){
+        feedback.innerText = "";
+        if(formulario.style.display === "flex"){
+            formulario.style.display = "none";
+            botaoEnviar.style.display = "none";
         }
- 
-        feedback.style.color= "rgb(2, 100, 6)";
-        feedback.innerText = "Carregando . . .";
+        if(formularioEntrar.style.display !== "flex"){
+            formularioEntrar.style.display = "flex";
+            botaoLogar.style.display = "flex";
+        }else{
+            formularioEntrar.style.display = "none";
+            botaoLogar.style.display = "none";
+    
+        }
+    });
+    
+}
 
-        
-        setTimeout(function(){
-        window.location.href = "pagina2.html"
-        }, 1000);
+if(botaoEnviar){
+    
+    botaoEnviar.addEventListener("click", function(){
+        if(nomeInput.value === "" || telefoneInput.value === "" || emailInput.value === "" || senhaInput.value === ""){
+            feedback.style.color = "red";
+            feedback.innerText = "**PREENCHA TODOS CAMPOS**";
+        }else{
+            let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    
+            let emailDigitado = emailInput.value.trim();
+            let emailExiste = usuarios.some(function(usuario) {
+                return usuario.email === emailDigitado;
+    
+            });
+            if (emailExiste){
+                feedback.style.color = "red";
+                feedback.innerText = "Este e-mail já está cadastrado!";
+                return;
+            }
+            let novoUsuario = {
+                nome: nomeInput.value.trim(),
+                telefone: telefoneInput.value.trim(),
+                email: emailDigitado,
+                senha: senhaInput.value
+            };
+    
+            usuarios.push(novoUsuario);
+            localStorage.setItem("usuarios", JSON.stringify(usuarios));
+    
+            nomeInput.value = "";
+            telefoneInput.value = "";
+            emailInput.value = "";
+            senhaInput.value = "";
+    
+            feedback.style.color = "rgb(2, 100, 6)";
+            feedback.innerText = "Cadastro realizado com sucesso!";
+    
+            }
+    
+      });
+}
 
-    }
-});
-
+if(botaoLogar){
+    botaoLogar.addEventListener("click", function(){
+        if(inputEntrarEmail.value === "" || inputEntrarSenha.value === ""){
+            feedback.style.color = "red";
+            feedback.innerText = "**PREENCHA TODOS CAMPOS**";
+        }else{
+            let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+            let usuarioEncontrado = usuarios.find(function(usuario){
+                return usuario.email === inputEntrarEmail.value.trim() && usuario.senha === inputEntrarSenha.value;
+            });
+    
+            if (!usuarioEncontrado){
+                feedback.style.color = "red";
+                feedback.innerText = "E-mail ou senha inválidos!";
+                inputEntrarEmail.value = "";
+                inputEntrarSenha.value = "";
+                return;
+            }
+    
+            feedback.style.color= "rgb(2, 100, 6)";
+            feedback.innerText = "Carregando . . .";
+    
+    
+            setTimeout(function(){
+            window.location.href = "pagina2.html"
+            }, 1000);
+    
+        }
+    });
+    
+}
