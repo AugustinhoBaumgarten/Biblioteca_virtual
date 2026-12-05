@@ -47,6 +47,10 @@ let livrosPdf = {
     hitoria: {
         titulo: "História de uma Fita Azul",
         pdf: "content/138-historia-de-uma-fita-azul (1).pdf"
+    },
+    casa: {
+        titulo: "A casa do mal",
+        pdf: "content/A Casa do Mal - Dean R. Koontz.pdf"
     }
 };
 
