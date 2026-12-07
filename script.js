@@ -72,13 +72,23 @@ if (visorPdf){
     let dadosLivro = livrosPdf[chaveSalva];
     let tituloEl = document.getElementById("tituloLivroLeitura");
     let avisoEl = document.getElementById("avisoPdf");
+    let linkPdfEl = document.getElementById("linkAbrirPdf");
 
     if (dadosLivro) {
         tituloEl.innerText = dadosLivro.titulo;
+        visorPdf.style.display = "block";
         visorPdf.src = dadosLivro.pdf;
+        if(linkPdfEl){
+            linkPdfEl.href = dadosLivro.pdf;
+            linkPdfEl.style.display = "inline-block";
+        }
+        avisoEl.innerText = "";
     }else {
         tituloEl.innerText = "Nenhum livro selecionado";
         visorPdf.style.display = "none";
+        if(linkPdfEl){
+            linkPdfEl.style.display = "none";
+        }
         avisoEl.innerText = "Volte para a coletânea e clique em uma capa para abrir o pdf.";
     }
 }
