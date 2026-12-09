@@ -1,33 +1,37 @@
-const input = document.getElementById("anotacaoInput");
-const salvarBtn = document.getElementById("salvarBtn");
-const limparBtn = document.getElementById("limparBtn");
-const saida = document.getElementById("saidaTexto");
+let titulo = document.querySelector("h1");
+let btnEscuro = document.getElementById("btnEscuro");
+let corpo = document.getElementById("corpo");
+
+let temaSalvo = localStorage.getItem("tema");
 
 
-salvarBtn.addEventListener("click", function () {
-    const texto = input.value;
-    localStorage.setItem("anotacao", texto);
-    const dados = {
-    texto: texto,
-    salvoEm: new Date().toLocaleTimeString("pt-BR")
-};
-localStorage.setItem("anotacaoObj", JSON.stringify(dados));
-    const salvo = localStorage.getItem("anotacao");
-    saida.innerText = salvo;
-});
 
-const salvoInicial = localStorage.getItem("anotacao");
-if(salvoInicial) {
-    saida.innerText = salvoInicial;
+if(temaSalvo === "escuro"){
+    corpo.style.backgroundColor = "#121212";
+    corpo.style.color = "#ffffff";
+    titulo.innerText = "Escuro do (localStorage)";
+}else{
+        corpo.style.backgroundColor = "#ffffff";
+        corpo.style.color = "#121212"
+        titulo.innerText = "Padrão do (localStorage)";   
 }
 
-limparBtn.addEventListener("click", function () {
-    localStorage.removeItem("anotacao");
-    saida.innerText = "nada ainda";
-});
 
-const objSalvoTexto = localStorage.getItem("anotacaoObj");
-if(objSalvoTexto) {
-    const dadosObj = JSON.parse(objSalvoTexto);
-    saida.innerText = dadosObj.texto + "(às " + dadosObj.salvoEm + ")";
-}
+
+btnEscuro.addEventListener("click", function(){
+    temaSalvo = localStorage.getItem("tema");
+
+    if(temaSalvo != "escuro"){
+    corpo.style.backgroundColor = "#121212";
+    corpo.style.color = "#ffffff";
+    titulo.innerText = "Escuro";
+    localStorage.setItem("tema","escuro");
+    
+    }else{
+        corpo.style.backgroundColor = "#ffffff";
+        corpo.style.color = "#121212";
+        titulo.innerText = "Padrão";
+        localStorage.setItem("tema","padrao");
+    }
+
+});
