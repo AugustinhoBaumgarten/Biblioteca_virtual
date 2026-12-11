@@ -1,37 +1,25 @@
-let titulo = document.querySelector("h1");
-let btnEscuro = document.getElementById("btnEscuro");
-let corpo = document.getElementById("corpo");
+let campoTexto = document.getElementById("campoTexto");
+let btnSalvar = document.getElementById("btnSalvar");
+let textoSalvo = document.getElementById("textoSalvo");
+let btnLimpar = document.getElementById("btnLimpar");
 
-let temaSalvo = localStorage.getItem("tema");
+let memoriaNav = localStorage.getItem("textoDigitado");
 
-
-
-if(temaSalvo === "escuro"){
-    corpo.style.backgroundColor = "#121212";
-    corpo.style.color = "#ffffff";
-    titulo.innerText = "Escuro do (localStorage)";
-}else{
-        corpo.style.backgroundColor = "#ffffff";
-        corpo.style.color = "#121212"
-        titulo.innerText = "Padrão do (localStorage)";   
+if( memoriaNav !== null && memoriaNav !== ""){
+    textoSalvo.innerText = memoriaNav;
 }
 
+btnSalvar.addEventListener("click", function(){
+    let valorDigitado = campoTexto.value;
+    campoTexto.value = "";
 
+    localStorage.setItem("textoDigitado", valorDigitado);
+    textoSalvo.innerText = valorDigitado;
 
-btnEscuro.addEventListener("click", function(){
-    temaSalvo = localStorage.getItem("tema");
+});
 
-    if(temaSalvo != "escuro"){
-    corpo.style.backgroundColor = "#121212";
-    corpo.style.color = "#ffffff";
-    titulo.innerText = "Escuro";
-    localStorage.setItem("tema","escuro");
-    
-    }else{
-        corpo.style.backgroundColor = "#ffffff";
-        corpo.style.color = "#121212";
-        titulo.innerText = "Padrão";
-        localStorage.setItem("tema","padrao");
-    }
-
+btnLimpar.addEventListener("click", function(){
+    localStorage.removeItem("textoDigitado");
+    campoTexto.value = "";
+    textoSalvo.innerText = "";
 });
