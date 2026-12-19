@@ -1,0 +1,52 @@
+body{
+    background-color: black;
+    color: white;
+}
+
+#entradas{
+    color: black;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    padding: 10px;
+
+}
+#nomeTreino{
+    margin-bottom: 5px;
+    border-radius: 10px;
+
+}
+
+#repeticoes{
+    border-radius: 10px;
+
+}
+
+#botoes{
+    padding: 10px;
+    font-weight: bolder;
+    border-radius: 10px;
+}
+
+#btnAdicionar{
+    border-radius: 10px;
+    width: 200px;
+    height: 5vh;
+    margin-right: 500px;
+    cursor: pointer;
+}
+#btnAdicionar:hover{
+    background-color: rgba(158, 149, 149, 0.078);
+    color: white;
+}
+#btnLimpar{
+    border-radius: 10px;
+    width: 200px;
+    height: 5vh;
+    cursor: pointer;
+
+}
+#btnLimpar:hover{
+    background-color: rgba(158, 149, 149, 0.078);
+    color: white;
+}
