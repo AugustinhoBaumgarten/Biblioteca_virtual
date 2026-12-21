@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de manutenção da moto</title>
+    <link rel="stylesheet" href="manutencaoStyle.css">
+</head>
+<body>
+    <header id="cabecalho">
+        <h1>Diário de manutenção da moto</h1>
+        <p>Aqui será registrado todas manutenções realizadas, troca de óleo e ajustes, feitos ou pendentes.</p>
+    </header>
+    <main>
+        <div id="divImg">
+            <img id="imgMoto" src="https://http2.mlstatic.com/D_NQ_NP_865602-MLB43275389543_082020-O.webp" alt="imagem moto cb250 ano 2020 cor vermelha, fundo branco">
+        </div>
+
+        <h2>Registros:</h2>
+        <div id="divInput">
+            <input type="text" id="servico" placeholder="Serviço / Manutenção">
+            <input type="number" id="quilometragem" placeholder="Quilometragem">
+        </div>
+        <div id="divButton">
+            <button type="button" id="btnRegistrar">Registrar</button>
+            <button type="button" id="btnLimpar" >Limpar</button>
+        </div>
+        <div>
+            <ul id="listaServicos"></ul>
+        </div>
+    </main>
+    <footer>
+        <p>Site produzido por Augustinho Baumgarten</p>
+    </footer>
+
+    <script src="manutencaoScript.js"></script>
+
+</body>
+</html>
