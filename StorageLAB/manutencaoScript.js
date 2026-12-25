@@ -23,7 +23,10 @@ function rastrearDados(){
 
     listaTotal.forEach(item => {
         let li = document.createElement("li");
-        li.innerText = "Serviço: " + item.servicoManutencao + " - " + " Quilometragem: " + item.km + "km" + " - " + "Data: " + item.dataObj + " - " + "Custo($): " + item.custoObj;
+        li.innerText = "* Serviço: " + item.servicoManutencao + "\n" +
+        "* Quilometragem: " + item.km + "\n" + 
+        "* Data: " + item.dataObj + "\n" + 
+        "* Custo($): " + item.custoObj;
         listaServicos.appendChild(li); 
     });
 }
@@ -36,8 +39,8 @@ btnRegistrar.addEventListener("click", function(){
     let valorCusto = Number(custo.value);
 
 
-    if(valorServico === "" || valorKm <= 0 || valorData === "" || valorCusto < 0){
-        alert("Preencha os campos (serviço e quilometragem)")
+    if(valorServico === "" || valorKm <= 0 || valorData === "" || Number.isNaN(valorCusto) || valorCusto < 0 ){
+        alert("Preencha os campos (serviço // quilometragem // Data // valor)")
         return;
     }
 
@@ -65,13 +68,16 @@ btnRegistrar.addEventListener("click", function(){
 });
 
 btnLimpar.addEventListener("click", function(){
-    listaTotal = [];
-    servico.value = "";
-    quilometragem.value = "";
-    data.value = "";
-    custo.value = ""
-    listaServicos.innerHTML = ""
-    localStorage.removeItem("chaveMoto");
+    const ok = confirm("Tem certeza que deseja apagar todo o histórico?");
+    if(ok){
+        listaTotal = [];
+        servico.value = "";
+        quilometragem.value = "";
+        data.value = "";
+        custo.value = ""
+        listaServicos.innerHTML = ""
+        localStorage.removeItem("chaveMoto");
+    }
 });
 
 rastrearDados()

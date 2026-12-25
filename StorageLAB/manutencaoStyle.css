@@ -15,7 +15,7 @@ body{
 }
 
 #imgMoto:hover{
-    transform: scale(1.4);
+    transform: scale(1.1);
     border-radius: 80%;
     border: 1px solid rgba(255, 0, 0, 0.218);
     box-shadow: 10px 10px 10px  rgba(0, 0, 0, 0.451);
@@ -43,11 +43,22 @@ h2{
 
 #servico{
     margin-bottom: 20px;
+    border-radius: 20px;
+}
+#quilometragem{
+    border-radius: 20px;
+
 }
 
 #data{
     margin-top: 20px;
     margin-bottom: 20px;
+    border-radius: 20px;
+
+}
+#custo{
+    border-radius: 20px;
+ 
 }
 
 #divButton{
@@ -83,6 +94,34 @@ h2{
     color: rgb(255, 255, 255);
 }
 
+#listaServicos{
+    padding: 0;
+    background-image:
+        url("https://tse4.mm.bing.net/th/id/OIP.szWr8vrXEqGq-8_RwJ9NHgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        border-radius: 20px;
+        padding: 5%;
+
+
+    }
+
+li{
+    background-color: rgb(0, 0, 0);
+    color: aliceblue;
+    border-radius: 15px;
+    text-align: center;
+    font-size: large;
+    width: 40vw;
+    margin: 0 auto 20px;
+    padding: 12px 18px;
+    white-space: pre-line
+
+   
+
+}
+
 
 footer{
     margin-top: 30px;
@@ -116,4 +155,11 @@ footer{
         max-width: 100%;
     }
 
+    
+li{
+    font-size: larger;
+    width: 50vw;
+
+
+}
 }
